@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844a95a5a75016042bb8b0b942cc82f9, type: 3}
+  m_Name: Earth Plant
+  m_EditorClassIdentifier: Assembly-CSharp::PlantData
+  id: earth_plant
+  plantName: Earth Plant
+  growthStageSprites:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  growthStageDurations:
+  - 0
+  - 0
+  - 0
+  - 0
+  harvestItem: {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
+  seedItem: {fileID: 11400000, guid: 9a37de75ab6264545bc226b01c0f0c75, type: 2}
+  harvestAmount: 3
+  seedAmount: 2

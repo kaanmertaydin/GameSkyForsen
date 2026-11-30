@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844a95a5a75016042bb8b0b942cc82f9, type: 3}
+  m_Name: PlantData
+  m_EditorClassIdentifier: Assembly-CSharp::PlantData
+  id: test1
+  plantName: test1plant
+  growthStageSprites:
+  - {fileID: -7396305697263286651, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
+  - {fileID: 3868332834043518974, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
+  - {fileID: 6812107102740459891, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
+  - {fileID: -4968072622433853253, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
+  growthStageDurations:
+  - 5
+  - 5
+  - 5
+  - 5
+  harvestItem: {fileID: 11400000, guid: 1d4258655b4f1db449f7fab2238ad4ae, type: 2}
+  seedItem: {fileID: 11400000, guid: 7a0f9df4f3d7d954abfe3904dbd6fce0, type: 2}
+  harvestAmount: 1
+  seedAmount: 2
