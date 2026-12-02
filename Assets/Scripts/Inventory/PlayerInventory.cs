@@ -2,17 +2,22 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
+    private Rigidbody2D rb;
+
     [SerializeField] private int slotCount = 27;
     private int craftingSlotCount = 9;
+    private int craftingOutputSlotCount = 1;
 
     public Inventory Inventory{get; private set;}
     public Inventory CraftingInventory{get; private set;}
+    public Inventory CraftingOutputInventory{get; private set;}
 
     private void Awake()
     {
+        rb = GetComponent<Rigidbody2D>();
         Inventory = new Inventory(slotCount);
         CraftingInventory = new Inventory(craftingSlotCount);
-        
+        CraftingOutputInventory = new Inventory(craftingOutputSlotCount);   
     }
     public void ReturnCraftingItems()
     {
@@ -30,7 +35,7 @@ public class PlayerInventory : MonoBehaviour
             }
             if(remaining > 0)
             {
-                IslandGeneral.Instance.DropItem(Vector3Int.RoundToInt(transform.position) ,slot.Item,remaining);
+                IslandGeneral.Instance.DropItem(IslandGeneral.Instance.GetCell(rb.position) ,slot.Item,remaining);
                 CraftingInventory.RemoveAt(i, remaining);
             }
         }

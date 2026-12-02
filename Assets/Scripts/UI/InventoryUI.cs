@@ -1,52 +1,80 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using TMPro;
 
 public class InventoryUI : MonoBehaviour
 {
     [SerializeField] PlayerInventory playerInventory;
+    [SerializeField] CraftingManager craftingManager;
     [SerializeField] SlotUI slot;
     [SerializeField] GameObject panel;
     [SerializeField] Transform slotContainer;
     [SerializeField] Transform craftingSlotContainer;
+    [SerializeField] Transform craftingOutputSlotContainer;
+
+    [SerializeField] Image draggedGhostImage;
+    [SerializeField] Image draggedGhostImageIcon;
+    [SerializeField] TMP_Text draggedGhostImageAmount;
+    
+    SlotUI draggedSlot;
 
     KeyCode toggleKey = KeyCode.E;
+
     Inventory inventory;
     Inventory craftingInventory;
+    Inventory craftingOutputInventory;
 
     SlotUI[] slots;
     SlotUI[] craftingSlots;
+    SlotUI[] craftingOutputSlot;
 
     public static bool IsOpen;
     private SlotUI pickedSlot;
 
     void Start()
-{
-    inventory = playerInventory.Inventory;
-    craftingInventory = playerInventory.CraftingInventory;
-
-    slots = new SlotUI[inventory.SlotCount];
-    craftingSlots = new SlotUI[craftingInventory.SlotCount];
-
-    for (int i = 0; i < inventory.SlotCount; i++)
     {
-        slots[i] = Instantiate(slot, slotContainer);
-        slots[i].OwnerInventory = inventory;
-        slots[i].SlotIndex = i;
-        slots[i].OnClicked += OnSlotClick;
-    }
+        inventory = playerInventory.Inventory;
+        craftingInventory = playerInventory.CraftingInventory;
+        craftingOutputInventory = playerInventory.CraftingOutputInventory;
 
-    for (int i = 0; i < craftingInventory.SlotCount; i++)
-    {
-        craftingSlots[i] = Instantiate(slot, craftingSlotContainer);
-        craftingSlots[i].OwnerInventory = craftingInventory;
-        craftingSlots[i].SlotIndex = i;
-        craftingSlots[i].OnClicked += OnSlotClick;
-    }
+        slots = new SlotUI[inventory.SlotCount];
+        craftingSlots = new SlotUI[craftingInventory.SlotCount];
+        craftingOutputSlot = new SlotUI[craftingOutputInventory.SlotCount];
+        
 
-    inventory.OnChanged += Refresh;
-    craftingInventory.OnChanged += Refresh;
-    Refresh();
-    SetOpen(false);
-}
+
+        for (int i = 0; i < inventory.SlotCount; i++)
+        {
+            slots[i] = Instantiate(slot, slotContainer);
+            slots[i].OwnerInventory = inventory;
+            slots[i].SlotIndex = i;
+            SubscribeSlot(slots[i]);
+            
+        }
+
+        for (int i = 0; i < craftingInventory.SlotCount; i++)
+        {
+            craftingSlots[i] = Instantiate(slot, craftingSlotContainer);
+            craftingSlots[i].OwnerInventory = craftingInventory;
+            craftingSlots[i].SlotIndex = i;
+            SubscribeSlot(craftingSlots[i]);
+        }
+
+        for (int i = 0; i < craftingOutputInventory.SlotCount; i++)
+        {
+            craftingOutputSlot[i] = Instantiate(slot, craftingOutputSlotContainer);
+            craftingOutputSlot[i].OwnerInventory = craftingOutputInventory;
+            craftingOutputSlot[i].SlotIndex = i;
+            SubscribeSlot(craftingOutputSlot[i]);
+        }
+
+        inventory.OnChanged += Refresh;
+        craftingInventory.OnChanged += Refresh;
+        craftingOutputInventory.OnChanged += Refresh;
+        Refresh();
+        SetOpen(false);
+    }
 
     void Update()
     {
@@ -59,6 +87,7 @@ public class InventoryUI : MonoBehaviour
             SetOpen(false);
         }
     }
+    
 
     void SetOpen(bool open)
     {
@@ -71,7 +100,11 @@ public class InventoryUI : MonoBehaviour
             {
                 pickedSlot.SetSelected(false);
                 pickedSlot = null;
+
             }
+
+            draggedGhostImage.gameObject.SetActive(false);
+            draggedSlot = null;
 
             playerInventory.ReturnCraftingItems();
         }
@@ -84,6 +117,11 @@ public class InventoryUI : MonoBehaviour
             pickedSlot.SetSelected(false);
             pickedSlot = null;
         }
+        if (draggedSlot != null && draggedSlot.OwnerInventory.GetSlot(draggedSlot.SlotIndex).IsEmpty)
+        {
+            draggedSlot.SetSelected(false);
+            draggedSlot = null;
+        }
 
         for (int i = 0; i < slots.Length; i++)
         {
@@ -93,6 +131,10 @@ public class InventoryUI : MonoBehaviour
         for (int i = 0; i < craftingSlots.Length; i++)
         {
             craftingSlots[i].Refresh(craftingInventory.GetSlot(i));
+        }
+        for (int i = 0; i < craftingOutputSlot.Length; i++)
+        {
+            craftingOutputSlot[i].Refresh(craftingOutputInventory.GetSlot(i));
         }
     }
 
@@ -107,29 +149,124 @@ public class InventoryUI : MonoBehaviour
         {
             craftingInventory.OnChanged -= Refresh;
         }
+        if (craftingOutputInventory != null)
+        {
+            craftingOutputInventory.OnChanged -= Refresh;
+        }
         IsOpen = false;
     }
-    public void OnSlotClick(SlotUI clickedSlot)
+    public void OnSlotClick(SlotUI clickedSlot, PointerEventData eventData)
     {
-        if (pickedSlot == null)
+        if(clickedSlot == craftingOutputSlot[0])
+            {
+                craftingManager.Craft();
+
+                return;
+            }
+        else if (eventData.button == PointerEventData.InputButton.Left)
         {
-            if (clickedSlot.OwnerInventory.GetSlot(clickedSlot.SlotIndex).IsEmpty) return;
-            pickedSlot = clickedSlot;
-            pickedSlot.SetSelected(true);
+        
+            if (pickedSlot == null)
+            {
+                if (clickedSlot.OwnerInventory.GetSlot(clickedSlot.SlotIndex).IsEmpty) return;
+                pickedSlot = clickedSlot;
+                pickedSlot.SetSelected(true);
+            }
+            else if (pickedSlot == clickedSlot)
+            {
+                pickedSlot.SetSelected(false);
+                pickedSlot = null;
+            }
+            else
+            {
+                pickedSlot.SetSelected(false);
+                Inventory.Swap(
+                    pickedSlot.OwnerInventory, pickedSlot.SlotIndex,
+                    clickedSlot.OwnerInventory, clickedSlot.SlotIndex
+                );
+                pickedSlot = null;
+            }    
         }
-        else if (pickedSlot == clickedSlot)
+        else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            pickedSlot.SetSelected(false);
-            pickedSlot = null;
+            if (draggedSlot != null)
+            {
+                Inventory.PutOrMerge(
+                    draggedSlot.OwnerInventory, draggedSlot.SlotIndex,
+                    clickedSlot.OwnerInventory, clickedSlot.SlotIndex,
+                    1
+                );
+            }
+            else if(pickedSlot != null)
+            {
+                Inventory.PutOrMerge(
+                        pickedSlot.OwnerInventory, pickedSlot.SlotIndex,
+                        clickedSlot.OwnerInventory, clickedSlot.SlotIndex,
+                        1
+                    );
+            }
+            else
+            {
+                return;
+            }
+
         }
-        else
+    }
+
+    void OnSlotBeginDrag(SlotUI draggedSource, PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left)
         {
-            pickedSlot.SetSelected(false);
-            Inventory.Swap(
-                pickedSlot.OwnerInventory, pickedSlot.SlotIndex,
-                clickedSlot.OwnerInventory, clickedSlot.SlotIndex
-            );
-            pickedSlot = null;
+            if(draggedSource == craftingOutputSlot[0]) return;
+            if(draggedSource.OwnerInventory.GetSlot(draggedSource.SlotIndex).IsEmpty) return;
+
+            draggedSlot = draggedSource;
+            draggedGhostImageIcon.sprite = draggedSource.OwnerInventory.GetSlot(draggedSource.SlotIndex).Item.Icon;
+            draggedGhostImageAmount.text = draggedSource.OwnerInventory.GetSlot(draggedSource.SlotIndex).Amount.ToString();
+            draggedGhostImage.gameObject.SetActive(true);
+            draggedGhostImage.transform.position = eventData.position;
+
+            if (pickedSlot != null)
+            {
+                pickedSlot.SetSelected(false);
+                pickedSlot = null;
+            }
+
         }
+    }
+    void OnSlotDrag(SlotUI draggedSource, PointerEventData eventData)
+    {
+        if(draggedSlot == null) return;
+
+        draggedGhostImage.transform.position = eventData.position;
+    }
+    void OnSlotDrop(SlotUI draggedSource, PointerEventData eventData)
+    {
+        if(draggedSlot == null) return;
+        if(draggedSource == craftingOutputSlot[0]) return;
+        if(draggedSource == draggedSlot) return;
+
+        Inventory.Swap(draggedSlot.OwnerInventory,draggedSlot.SlotIndex,draggedSource.OwnerInventory, draggedSource.SlotIndex);
+
+        if (pickedSlot != null)
+            {
+                pickedSlot.SetSelected(false);
+                pickedSlot = null;
+            }
+        
+    }
+    void OnSlotEndDrag(SlotUI draggedSource, PointerEventData eventData)
+    {
+        draggedGhostImage.gameObject.SetActive(false);
+        draggedSlot = null;
+    }
+
+    void SubscribeSlot(SlotUI s)
+    {
+        s.OnClicked += OnSlotClick;
+        s.OnBeginDragged += OnSlotBeginDrag;
+        s.OnDragged += OnSlotDrag;
+        s.OnEndDragged += OnSlotEndDrag;
+        s.OnDropped += OnSlotDrop;
     }
 }

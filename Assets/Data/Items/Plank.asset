@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: plank
   displayName: Plank
-  icon: {fileID: 0}
+  icon: {fileID: 6134250156721728216, guid: b86d8ffcb07134248b8dd3b3ff9cb7cf, type: 3}
   maxStack: 99
   type: 2
   toolType: 0

@@ -1,9 +1,10 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SlotUI : MonoBehaviour
+public class SlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler,IDropHandler
 {
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text amountText;
@@ -12,12 +13,16 @@ public class SlotUI : MonoBehaviour
     public Button button;
     public Inventory OwnerInventory { get; set; }
     public int SlotIndex { get; set; }
-    public event Action<SlotUI> OnClicked;
+    
+    public event Action<SlotUI, PointerEventData> OnClicked;
+    public event Action<SlotUI, PointerEventData> OnBeginDragged;
+    public event Action<SlotUI, PointerEventData> OnDragged;
+    public event Action<SlotUI, PointerEventData> OnEndDragged;
+    public event Action<SlotUI, PointerEventData> OnDropped;
 
     void Awake()
     {
         button = GetComponent<Button>();
-        button.onClick.AddListener(OnButtonClick);
     }
 
     public void Refresh(ItemStack stack)
@@ -40,9 +45,26 @@ public class SlotUI : MonoBehaviour
         selection.SetActive(selected);
     }
 
-    void OnButtonClick()
+ 
+    public void OnPointerClick(PointerEventData eventData)
     {
-        OnClicked?.Invoke(this);
+        OnClicked?.Invoke(this,eventData);
+    }
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        OnBeginDragged?.Invoke(this,eventData);
+    }
+    public void OnDrag(PointerEventData eventData)
+    {
+        OnDragged?.Invoke(this,eventData);
+    }
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        OnEndDragged?.Invoke(this,eventData);
+    }
+    public void OnDrop(PointerEventData eventData)
+    {
+        OnDropped?.Invoke(this,eventData);
     }
 
 
