@@ -10,9 +10,11 @@ public class SlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, ID
     [SerializeField] private TMP_Text amountText;
     [SerializeField] private GameObject selection;
 
-    public Button button;
+    private bool isHiddenForDrag = false;
+    
     public Inventory OwnerInventory { get; set; }
     public int SlotIndex { get; set; }
+
     
     public event Action<SlotUI, PointerEventData> OnClicked;
     public event Action<SlotUI, PointerEventData> OnBeginDragged;
@@ -20,14 +22,17 @@ public class SlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, ID
     public event Action<SlotUI, PointerEventData> OnEndDragged;
     public event Action<SlotUI, PointerEventData> OnDropped;
 
-    void Awake()
-    {
-        button = GetComponent<Button>();
-    }
 
     public void Refresh(ItemStack stack)
     {
         if (stack == null || stack.IsEmpty)
+        {
+            icon.enabled = false;
+            amountText.text = "";
+            return;
+        }
+
+        if (isHiddenForDrag)
         {
             icon.enabled = false;
             amountText.text = "";
@@ -43,6 +48,12 @@ public class SlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, ID
     public void SetSelected(bool selected)
     {
         selection.SetActive(selected);
+    }
+
+    public void SetHiddenForDrag(bool dragBool)
+    {
+        isHiddenForDrag = dragBool;
+        Refresh(OwnerInventory.GetSlot(SlotIndex));
     }
 
  

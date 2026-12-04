@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class PlayerInteraction : MonoBehaviour
 {
+    KeyCode toggleKey_UseTool = KeyCode.F;
+    KeyCode toggleKey_AddGrowth = KeyCode.G;
+
     [SerializeField] HotbarUI hotbarUI;
     [SerializeField] Transform selectedTileSprite;
     [SerializeField] int selectedRange = 1;
@@ -10,7 +13,6 @@ public class PlayerInteraction : MonoBehaviour
     Player_Movement playerMovement;
     Rigidbody2D rb;
     BoxCollider2D boxCollider2D;
-    KeyCode toggleKey_UseTool = KeyCode.F;
     PlayerInventory playerInventory;
 
     Vector3Int targetCell = Vector3Int.zero;
@@ -50,6 +52,11 @@ public class PlayerInteraction : MonoBehaviour
         if(Input.GetKeyDown(toggleKey_UseTool))
         {
             UseSelectedItem();
+        }
+
+        if (Input.GetKeyDown(toggleKey_AddGrowth))
+        {
+            PlantManager.Instance.AddGrowthInRange(GetPlayerCell(),1,5);
         }
 
     }
@@ -103,6 +110,27 @@ public class PlayerInteraction : MonoBehaviour
         {
             UseSeed();
         }
+        else if(hotbarUI.SelectedStack.Item.Type == ItemType.Placeable)
+        {
+            UsePlaceable();
+        }
+    }
+    public void UsePlaceable()
+    {
+        if(hotbarUI.SelectedStack.Item.BaseTile != null)
+        {
+            if (IslandGeneral.Instance.TryPlaceGround(targetCell, hotbarUI.SelectedStack.Item.BaseTile))
+            {
+                playerInventory.Inventory.RemoveAt(hotbarUI.SelectedIndex, 1);
+            }
+        }
+        else if(hotbarUI.SelectedStack.Item.PlacedObject != null)
+        {
+            if (ObjectManager.Instance.TryPlace(targetCell, hotbarUI.SelectedStack.Item))
+            {
+                playerInventory.Inventory.RemoveAt(hotbarUI.SelectedIndex, 1);
+            }
+        }
     }
     public void UseTool()
     {
@@ -110,10 +138,26 @@ public class PlayerInteraction : MonoBehaviour
         {
             UseHoe();
         }
+        else if(hotbarUI.SelectedStack.Item.ToolType == ToolType.Axe)
+        {
+            UseAxe();
+        }
+        else if(hotbarUI.SelectedStack.Item.ToolType == ToolType.Pickaxe)
+        {
+            UsePickaxe();
+        }
     }
     public void UseHoe()
     {
         IslandGeneral.Instance.TryTill(targetCell);
+    }
+    public void UsePickaxe()
+    {
+        UseRemoveTool();
+    }
+    public void UseAxe()
+    {
+        UseRemoveTool();
     }
     public void UseSeed()
     {
@@ -125,6 +169,23 @@ public class PlayerInteraction : MonoBehaviour
         int removedAmount = playerInventory.Inventory.RemoveAt(hotbarUI.SelectedIndex, 1);
         if (removedAmount <= 0) return;
         PlantManager.Instance.TryPlant(targetCell, item.PlantData);
+    }
+    public void UseRemoveTool()
+    {
+        GameObject objectToRemove = ObjectManager.Instance.GetObject(targetCell);
+        if(objectToRemove == null) return;
+
+        PlacedObjectDetails objectToRemoveDetails = objectToRemove.GetComponent<PlacedObjectDetails>();
+        if(objectToRemoveDetails == null) return;
+        
+        ItemData item = objectToRemoveDetails.Item;
+
+        ObjectManager.Instance.RemoveObject(targetCell);
+
+        if(item != null)
+        {
+            IslandGeneral.Instance.DropItem(targetCell, item, 1);
+        }
     }
     public void Harvest()
     {

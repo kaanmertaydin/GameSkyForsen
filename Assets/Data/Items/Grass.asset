@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: grass
   displayName: Grass
-  icon: {fileID: 0}
+  icon: {fileID: -1962948199, guid: 848af49841d15864d90447bd4d62a228, type: 3}
   maxStack: 99
   type: 3
   toolType: 0
   plantData: {fileID: 0}
+  baseTile: {fileID: 11400000, guid: fb43b02d6bf60f446a0f7704afc8bca3, type: 2}
+  placedObject: {fileID: 0}

@@ -10,6 +10,7 @@ public class CraftingRecipe : ScriptableObject
 
     [SerializeField] private ItemAmount[] ingredients;
     [SerializeField] private ItemData[] shapedCraft = new ItemData[9];
+    [SerializeField] private CraftingDirection craftingDirection;
 
 
     public CraftingType CraftingType => craftingType;
@@ -17,4 +18,6 @@ public class CraftingRecipe : ScriptableObject
     public int ResultAmount => resultAmount;
     public ItemAmount[] Ingredients => ingredients;
     public ItemData[] ShapedCraft => shapedCraft;
+    public CraftingDirection CraftingDirection => craftingDirection;
+
 }

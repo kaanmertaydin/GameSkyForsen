@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public enum ItemType
 {
@@ -27,6 +28,8 @@ public class ItemData : ScriptableObject
     [SerializeField] private ItemType type;
     [SerializeField] private ToolType toolType;
     [SerializeField] private PlantData plantData;
+    [SerializeField] private TileBase baseTile;
+    [SerializeField] private GameObject placedObject;
 
     public string Id => id;
     public string DisplayName => displayName;
@@ -35,6 +38,8 @@ public class ItemData : ScriptableObject
     public ItemType Type => type;
     public ToolType ToolType => toolType;
     public PlantData PlantData => plantData;
+    public TileBase BaseTile => baseTile;
+    public GameObject PlacedObject => placedObject;
 }
 
 

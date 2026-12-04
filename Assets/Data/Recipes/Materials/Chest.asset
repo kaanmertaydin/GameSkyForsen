@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e7880524880c6449d145552adaafc1, type: 3}
+  m_Name: Chest
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingRecipe
+  craftingType: 0
+  result: {fileID: 11400000, guid: b5f2af024b28a4f45a03d522980ef61b, type: 2}
+  resultAmount: 1
+  ingredients: []
+  shapedCraft:
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  - {fileID: 0}
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  - {fileID: 11400000, guid: ef489e07f847c6e46ac00e22c4c8cdf8, type: 2}
+  craftingDirection: 0

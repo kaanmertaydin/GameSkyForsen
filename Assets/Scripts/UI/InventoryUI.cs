@@ -102,6 +102,11 @@ public class InventoryUI : MonoBehaviour
                 pickedSlot = null;
 
             }
+            if(draggedSlot != null)
+            {
+                draggedSlot.SetHiddenForDrag(false);
+                draggedSlot = null;
+            }
 
             draggedGhostImage.gameObject.SetActive(false);
             draggedSlot = null;
@@ -119,8 +124,13 @@ public class InventoryUI : MonoBehaviour
         }
         if (draggedSlot != null && draggedSlot.OwnerInventory.GetSlot(draggedSlot.SlotIndex).IsEmpty)
         {
-            draggedSlot.SetSelected(false);
+            draggedSlot.SetHiddenForDrag(false);
+            draggedGhostImage.gameObject.SetActive(false);
             draggedSlot = null;
+        }
+        if(draggedSlot != null && !draggedSlot.OwnerInventory.GetSlot(draggedSlot.SlotIndex).IsEmpty)
+        {
+            draggedGhostImageAmount.text = draggedSlot.OwnerInventory.GetSlot(draggedSlot.SlotIndex).Amount.ToString();
         }
 
         for (int i = 0; i < slots.Length; i++)
@@ -157,7 +167,7 @@ public class InventoryUI : MonoBehaviour
     }
     public void OnSlotClick(SlotUI clickedSlot, PointerEventData eventData)
     {
-        if(clickedSlot == craftingOutputSlot[0])
+        if(clickedSlot == craftingOutputSlot[0] && draggedSlot == null)
             {
                 craftingManager.Craft();
 
@@ -220,6 +230,8 @@ public class InventoryUI : MonoBehaviour
             if(draggedSource == craftingOutputSlot[0]) return;
             if(draggedSource.OwnerInventory.GetSlot(draggedSource.SlotIndex).IsEmpty) return;
 
+            draggedSource.SetHiddenForDrag(true);
+
             draggedSlot = draggedSource;
             draggedGhostImageIcon.sprite = draggedSource.OwnerInventory.GetSlot(draggedSource.SlotIndex).Item.Icon;
             draggedGhostImageAmount.text = draggedSource.OwnerInventory.GetSlot(draggedSource.SlotIndex).Amount.ToString();
@@ -257,6 +269,11 @@ public class InventoryUI : MonoBehaviour
     }
     void OnSlotEndDrag(SlotUI draggedSource, PointerEventData eventData)
     {
+        if(draggedSlot != null)
+        {
+            draggedSlot.SetHiddenForDrag(false);
+        }
+
         draggedGhostImage.gameObject.SetActive(false);
         draggedSlot = null;
     }

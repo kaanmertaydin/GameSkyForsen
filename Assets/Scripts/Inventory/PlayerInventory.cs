@@ -8,6 +8,8 @@ public class PlayerInventory : MonoBehaviour
     private int craftingSlotCount = 9;
     private int craftingOutputSlotCount = 1;
 
+    [SerializeField] private ItemAmount[] startingItems;
+
     public Inventory Inventory{get; private set;}
     public Inventory CraftingInventory{get; private set;}
     public Inventory CraftingOutputInventory{get; private set;}
@@ -17,7 +19,15 @@ public class PlayerInventory : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         Inventory = new Inventory(slotCount);
         CraftingInventory = new Inventory(craftingSlotCount);
-        CraftingOutputInventory = new Inventory(craftingOutputSlotCount);   
+        CraftingOutputInventory = new Inventory(craftingOutputSlotCount);
+
+        foreach(var item in startingItems)
+        {
+            if(item == null) continue;
+            if(item.Item == null) continue;
+
+            Inventory.Add(item.Item, item.Amount);
+        }   
     }
     public void ReturnCraftingItems()
     {

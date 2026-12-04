@@ -31,6 +31,7 @@ public class PlantManager : MonoBehaviour
     public bool TryPlant(Vector3Int cell, PlantData plantData)
     {
         if(HasPlant(cell)) return false;
+        if(ObjectManager.Instance.HasObject(cell)) return false;
 
         Plant newPlant = Instantiate(plantPrefab, IslandGeneral.Instance.GetCellCenter(cell) + plantOffset, Quaternion.identity);
         newPlant.Init(plantData,cell);
@@ -48,5 +49,19 @@ public class PlantManager : MonoBehaviour
         plants.Remove(cell);
         Destroy(plantToDestroy.gameObject);
 
+    }
+
+    public void AddGrowthInRange(Vector3Int centerCell, int radius, float seconds)
+    {
+        foreach(var plant in plants.Values)
+        {
+            int dx = plant.Cell.x - centerCell.x;
+            int dy = plant.Cell.y - centerCell.y;
+
+            if(Mathf.Abs(dx) <= radius && Mathf.Abs(dy) <= radius)
+            {
+                plant.AddGrowth(seconds);
+            }
+        }
     }
 }

@@ -47,7 +47,9 @@ public class IslandGeneral : MonoBehaviour
     }   
     public bool IsTillable(Vector3Int cell)
     {
-        if(HasGround(cell) && !HasWater(cell) && !IsTilled(cell))
+        if(ObjectManager.Instance.HasObject(cell)) return false;
+        
+        if(HasGround(cell) && !HasWater(cell) && !IsTilled(cell) )
         {
             return true;
         }
@@ -60,6 +62,35 @@ public class IslandGeneral : MonoBehaviour
             soilTilemap.SetTile(cell,TilledSoil);
             return true;
         }
+        return false;
+    }
+
+    public bool TryPlaceGround(Vector3Int cell, TileBase tile)
+    {
+        if(HasGround(cell)) return false;
+        if(HasWater(cell)) return false;
+        if(!CheckTileNeighbors(cell)) return false;
+
+        groundTilemap.SetTile(cell,tile);
+
+        return true;
+    }
+
+    public bool CheckTileNeighbors(Vector3Int cell)
+    {
+        Vector3Int[] neighborCells =
+        {
+            cell + Vector3Int.up,
+            cell + Vector3Int.down,
+            cell + Vector3Int.left,
+            cell + Vector3Int.right
+        };
+
+        foreach(var neighbor in neighborCells)
+        {
+            if(HasGround(neighbor)) return true;
+        }
+
         return false;
     }
     public void DropItem(Vector3Int cell, ItemData item, int droppedAmount)

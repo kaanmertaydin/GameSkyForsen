@@ -103,8 +103,32 @@ public class CraftingManager : MonoBehaviour
             }
         }
 
+        ItemData[] recipeTemp = new ItemData[9];
+        recipeTemp = recipe.ShapedCraft;
+
+        if(CheckShapedMaches(craftingGrid,recipe.ShapedCraft))
+        {
+            return true;
+        }
+        else if(recipe.CraftingDirection == CraftingDirection.Mirrored)
+        {
+            if(CheckShapedMaches(craftingGrid,recipe.ShapedCraft)) return true;
+
+            (recipeTemp[0],recipeTemp[2]) = (recipeTemp[2],recipeTemp[0]);
+            (recipeTemp[3],recipeTemp[5]) = (recipeTemp[5],recipeTemp[3]);
+            (recipeTemp[6],recipeTemp[8]) = (recipeTemp[8],recipeTemp[6]);
+
+            if(CheckShapedMaches(craftingGrid,recipeTemp)) return true;
+        }
+        return false;
+
+        
+    }
+
+    public bool CheckShapedMaches(ItemData[] craftingGrid, ItemData[] recipeGrid)
+    {
         var craftingBox = BoundingBoxShaped(craftingGrid);
-        var recipeBox = BoundingBoxShaped(recipe.ShapedCraft);
+        var recipeBox = BoundingBoxShaped(recipeGrid);
 
         if(craftingBox == null || recipeBox == null) return false;
 
@@ -137,7 +161,7 @@ public class CraftingManager : MonoBehaviour
                 int recipeIndex = recipeY * 3 + recipeX;
                 int craftingIndex = craftingY * 3 + craftingX;
 
-                ItemData recipeItem = recipe.ShapedCraft[recipeIndex];
+                ItemData recipeItem = recipeGrid[recipeIndex];
                 ItemData craftingItem = craftingGrid[craftingIndex];
                 if (recipeItem != craftingItem)
                 {

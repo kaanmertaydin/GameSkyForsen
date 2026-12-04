@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e7880524880c6449d145552adaafc1, type: 3}
+  m_Name: Stone Seed
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingRecipe
+  craftingType: 1
+  result: {fileID: 11400000, guid: 6d80467ec52302c4c9422f5431564ef4, type: 2}
+  resultAmount: 1
+  ingredients:
+  - itemData: {fileID: 11400000, guid: 9a37de75ab6264545bc226b01c0f0c75, type: 2}
+    amount: 1
+  - itemData: {fileID: 11400000, guid: 94f09e4b0a1faf246a82488544a43620, type: 2}
+    amount: 1
+  shapedCraft:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  craftingDirection: 0
