@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerInteraction : MonoBehaviour
 {
     KeyCode toggleKey_UseTool = KeyCode.F;
-    KeyCode toggleKey_AddGrowth = KeyCode.G;
+    KeyCode toggleKey_AddGrowth = KeyCode.H;
 
     [SerializeField] HotbarUI hotbarUI;
     [SerializeField] Transform selectedTileSprite;
@@ -14,6 +14,7 @@ public class PlayerInteraction : MonoBehaviour
     Rigidbody2D rb;
     BoxCollider2D boxCollider2D;
     PlayerInventory playerInventory;
+    PlayerHealth playerHealth;
 
     Vector3Int targetCell = Vector3Int.zero;
     Vector3 targetCellCenter = Vector3.zero;
@@ -27,6 +28,7 @@ public class PlayerInteraction : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         boxCollider2D = GetComponent<BoxCollider2D>();
         playerInventory = GetComponent<PlayerInventory>();
+        playerHealth = GetComponent<PlayerHealth>();
         camera = Camera.main;
     }
 
@@ -42,6 +44,8 @@ public class PlayerInteraction : MonoBehaviour
             selectedTileSprite.gameObject.SetActive(false);
             return;
         }
+        if(PauseMenu.isPaused) return;
+        if(playerHealth.isDead) return;
     
 
         targetCell = GetTargetCell();
@@ -146,6 +150,10 @@ public class PlayerInteraction : MonoBehaviour
         {
             UsePickaxe();
         }
+        else if(hotbarUI.SelectedStack.Item.ToolType == ToolType.Sword)
+        {
+            UseSword();
+        }
     }
     public void UseHoe()
     {
@@ -158,6 +166,20 @@ public class PlayerInteraction : MonoBehaviour
     public void UseAxe()
     {
         UseRemoveTool();
+    }
+    public void UseSword()
+    {
+        Collider2D[] allTargetObjects = Physics2D.OverlapCircleAll(targetCellCenter, 0.5f);
+        foreach( var targetObject in allTargetObjects)
+        {
+            if (targetObject.gameObject.CompareTag("Enemy"))
+            {
+                Enemy enemy = targetObject.GetComponent<Enemy>();
+                if(enemy == null) continue;
+                enemy.TakeDamage(hotbarUI.SelectedStack.Item.Damage);
+
+            }
+        }
     }
     public void UseSeed()
     {

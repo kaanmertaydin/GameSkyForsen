@@ -7,6 +7,7 @@ public class PlayerItemDrop : MonoBehaviour
 
     PlayerInventory playerInventory;
     Player_Movement playerMovement;
+    PlayerHealth playerHealth;
     Rigidbody2D rb;
 
     float dropDistance = 0.7f;
@@ -16,10 +17,14 @@ public class PlayerItemDrop : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         playerInventory = GetComponent<PlayerInventory>();
         playerMovement = GetComponent<Player_Movement>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     void Update()
     {
+        if(PauseMenu.isPaused) return;
+        if(playerHealth.isDead) return;
+
         bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
         ItemStack selectedStack = hotbar.SelectedStack;
         if(selectedStack.IsEmpty) return;

@@ -30,6 +30,7 @@ public class ItemData : ScriptableObject
     [SerializeField] private PlantData plantData;
     [SerializeField] private TileBase baseTile;
     [SerializeField] private GameObject placedObject;
+    [SerializeField] private int damage;
 
     public string Id => id;
     public string DisplayName => displayName;
@@ -40,6 +41,7 @@ public class ItemData : ScriptableObject
     public PlantData PlantData => plantData;
     public TileBase BaseTile => baseTile;
     public GameObject PlacedObject => placedObject;
+    public int Damage => damage;
 }
 
 

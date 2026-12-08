@@ -36,6 +36,7 @@ public class HotbarUI : MonoBehaviour
 
     private void Update()
     {
+        if(PauseMenu.isPaused) return;
         if(InventoryUI.IsOpen) return;
         
         for (int i = 0; i < hotbarSize && i < 9; i++)

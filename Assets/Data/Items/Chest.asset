@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: chest
   displayName: Chest
-  icon: {fileID: 0}
+  icon: {fileID: -4685547431992939551, guid: b04c3078d19b5af4f85ef54e5405ece6, type: 3}
   maxStack: 99
   type: 3
   toolType: 0

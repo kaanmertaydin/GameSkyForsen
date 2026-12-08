@@ -19,3 +19,6 @@ MonoBehaviour:
   type: 0
   toolType: 4
   plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 10

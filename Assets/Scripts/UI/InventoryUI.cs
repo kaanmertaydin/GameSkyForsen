@@ -7,6 +7,7 @@ public class InventoryUI : MonoBehaviour
 {
     [SerializeField] PlayerInventory playerInventory;
     [SerializeField] CraftingManager craftingManager;
+    [SerializeField] PlayerHealth playerHealth;
     [SerializeField] SlotUI slot;
     [SerializeField] GameObject panel;
     [SerializeField] Transform slotContainer;
@@ -78,6 +79,9 @@ public class InventoryUI : MonoBehaviour
 
     void Update()
     {
+        if(PauseMenu.isPaused) return;
+        if(playerHealth.isDead) return;
+
         if (Input.GetKeyDown(toggleKey))
         {
             SetOpen(!IsOpen);

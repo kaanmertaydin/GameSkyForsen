@@ -7,6 +7,7 @@ public class Player_Movement : MonoBehaviour
     private Vector2 movement;
     private BoxCollider2D col;
     private Animator animator;
+    private PlayerHealth playerHealth;
 
     public Vector2 facing = Vector2.down;
     
@@ -15,11 +16,13 @@ public class Player_Movement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<BoxCollider2D>();
         animator = GetComponentInChildren<Animator>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     void Update()
     {
-        
+        if(PauseMenu.isPaused) return;
+        if(playerHealth.isDead) return;
 
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
