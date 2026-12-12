@@ -15,9 +15,10 @@ MonoBehaviour:
   id: chest
   displayName: Chest
   icon: {fileID: -4685547431992939551, guid: b04c3078d19b5af4f85ef54e5405ece6, type: 3}
-  maxStack: 99
+  maxStack: 64
   type: 3
   toolType: 0
   plantData: {fileID: 0}
   baseTile: {fileID: 0}
   placedObject: {fileID: 4788455970563459418, guid: 8e06179580d17ed44b98236b83f7b7a8, type: 3}
+  damage: 0

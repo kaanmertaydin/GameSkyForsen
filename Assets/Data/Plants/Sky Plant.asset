@@ -15,10 +15,10 @@ MonoBehaviour:
   id: sky_plant
   plantName: Sky Plant
   growthStageSprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: ab09b75bf27be0c4687eec70d813be35, type: 3}
+  - {fileID: 21300000, guid: ba62150d8fcc99c47abe664642058b57, type: 3}
+  - {fileID: 21300000, guid: 852aac65232c9b94ab6c79033ff4a2a5, type: 3}
+  - {fileID: 21300000, guid: 0f05e2ed09d0770489d4e382dedfbe01, type: 3}
   growthStageDurations:
   - 5
   - 5

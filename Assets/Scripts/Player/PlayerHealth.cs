@@ -25,9 +25,20 @@ public class PlayerHealth : MonoBehaviour
         if(currentHealth <= 0)
         {
             isDead = true;
-            OnDeath?.Invoke();
+            PlayerOnDeath();
         }
         Refresh();
+    }
+    public void Revive()
+    {
+        isDead = false;
+        currentHealth = maxHealth;
+        Refresh();
+    }
+
+    public void PlayerOnDeath()
+    {
+        OnDeath?.Invoke();
     }
 
     public void Refresh()

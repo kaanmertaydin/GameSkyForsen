@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36e7880524880c6449d145552adaafc1, type: 3}
   m_Name: Grass
   m_EditorClassIdentifier: Assembly-CSharp::CraftingRecipe
-  craftingType: 0
-  result: {fileID: 11400000, guid: 94f09e4b0a1faf246a82488544a43620, type: 2}
+  craftingType: 1
+  result: {fileID: 0}
   resultAmount: 1
-  ingredients: []
+  ingredients:
+  - itemData: {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
+    amount: 9
   shapedCraft:
-  - {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
-  - {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
   - {fileID: 0}
-  - {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
-  - {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}

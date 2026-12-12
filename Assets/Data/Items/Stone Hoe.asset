@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: stone_hoe
   displayName: Stone Hoe
-  icon: {fileID: 5827638716017627413, guid: b86d8ffcb07134248b8dd3b3ff9cb7cf, type: 3}
+  icon: {fileID: 21300000, guid: e099e8ba922cac646b92274c16759717, type: 3}
   maxStack: 1
   type: 0
   toolType: 1
   plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

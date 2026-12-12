@@ -15,6 +15,10 @@ MonoBehaviour:
   id: essence
   displayName: Essence
   icon: {fileID: 2018227706277626003, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  maxStack: 99
+  maxStack: 64
   type: 2
   toolType: 0
+  plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

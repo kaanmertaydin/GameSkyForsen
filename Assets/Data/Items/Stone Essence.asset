@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: stone_essence
   displayName: Stone Essence
-  icon: {fileID: 0}
-  maxStack: 99
+  icon: {fileID: 21300000, guid: 93617f7f797927f4ca4d9b72ef2df6b6, type: 3}
+  maxStack: 64
   type: 2
   toolType: 0
   plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

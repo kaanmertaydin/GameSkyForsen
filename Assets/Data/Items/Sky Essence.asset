@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: sky_essence
   displayName: Sky Essence
-  icon: {fileID: 0}
-  maxStack: 99
+  icon: {fileID: 21300000, guid: 4f90bf457fa2b314ea810c98fb893c14, type: 3}
+  maxStack: 64
   type: 2
   toolType: 0
   plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

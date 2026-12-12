@@ -15,10 +15,10 @@ MonoBehaviour:
   id: fire_plant
   plantName: Fire Plant
   growthStageSprites:
-  - {fileID: -167575426429258219, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  - {fileID: -1044968166336746788, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  - {fileID: 934722249265953344, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  - {fileID: 6330426110891526577, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
+  - {fileID: 21300000, guid: 69ed7779d7afe5a42aeaf79589f312db, type: 3}
+  - {fileID: 21300000, guid: 4464928da2edba54dbe3d23651a189f0, type: 3}
+  - {fileID: 21300000, guid: c6c73b542f4973a45bf78b56c0199026, type: 3}
+  - {fileID: 21300000, guid: bd6422bff13666b4086f3828f4795789, type: 3}
   growthStageDurations:
   - 5
   - 5

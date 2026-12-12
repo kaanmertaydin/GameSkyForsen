@@ -15,6 +15,10 @@ MonoBehaviour:
   id: hoe
   displayName: Hoe
   icon: {fileID: 5827638716017627413, guid: b86d8ffcb07134248b8dd3b3ff9cb7cf, type: 3}
-  maxStack: 1
+  maxStack: 64
   type: 0
   toolType: 1
+  plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

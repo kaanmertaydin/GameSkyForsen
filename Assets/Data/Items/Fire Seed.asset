@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: fire_seed
   displayName: Fire Seed
-  icon: {fileID: 0}
-  maxStack: 99
+  icon: {fileID: 21300000, guid: 2fe041c7e30744f4786f6770adf7a978, type: 3}
+  maxStack: 64
   type: 1
   toolType: 0
   plantData: {fileID: 11400000, guid: 93faa0e99ad4bc340bbbde4ce0e3bc27, type: 2}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

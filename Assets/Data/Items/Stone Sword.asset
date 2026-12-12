@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: stone_sword
   displayName: Stone Sword
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 5b7cc42a7257ceb4b9fddd492b04c11c, type: 3}
   maxStack: 1
   type: 0
   toolType: 4

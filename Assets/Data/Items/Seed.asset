@@ -15,7 +15,10 @@ MonoBehaviour:
   id: seed
   displayName: Seed
   icon: {fileID: -167575426429258219, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  maxStack: 99
+  maxStack: 64
   type: 1
   toolType: 0
   plantData: {fileID: 11400000, guid: 54fd2637bc12fe740a609eed6f1b746a, type: 2}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

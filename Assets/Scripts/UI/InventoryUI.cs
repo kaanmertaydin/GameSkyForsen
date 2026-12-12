@@ -33,6 +33,8 @@ public class InventoryUI : MonoBehaviour
     public static bool IsOpen;
     private SlotUI pickedSlot;
 
+    [SerializeField] private AudioClip clickClip;
+
     void Start()
     {
         inventory = playerInventory.Inventory;
@@ -174,6 +176,7 @@ public class InventoryUI : MonoBehaviour
         if(clickedSlot == craftingOutputSlot[0] && draggedSlot == null)
             {
                 craftingManager.Craft();
+                AudioManager.Instance.PlaySFX(clickClip,transform,1f);
 
                 return;
             }

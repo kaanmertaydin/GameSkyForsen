@@ -15,10 +15,10 @@ MonoBehaviour:
   id: earth_plant
   plantName: Earth Plant
   growthStageSprites:
-  - {fileID: -7396305697263286651, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  - {fileID: 3868332834043518974, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  - {fileID: 3868332834043518974, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
-  - {fileID: 6812107102740459891, guid: ff24b692c0d8f7e418148d025a349dd9, type: 3}
+  - {fileID: 21300000, guid: 9887a899e60cef9408d5578812d71a10, type: 3}
+  - {fileID: 21300000, guid: c1827369887cf7340b4c558ee4acd189, type: 3}
+  - {fileID: 21300000, guid: 12d152469f9b3eb4ab76b2c82927d9fe, type: 3}
+  - {fileID: 21300000, guid: 7aa17e3cca0801e4f8dc31e8e5188080, type: 3}
   growthStageDurations:
   - 5
   - 5

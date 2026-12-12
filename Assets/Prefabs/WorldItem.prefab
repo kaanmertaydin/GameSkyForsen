@@ -144,3 +144,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
   item: {fileID: 0}
   amount: 0
+  pickupClip: {fileID: 8300000, guid: f1c5ea977b416e640a6b9860e10e7e0f, type: 3}

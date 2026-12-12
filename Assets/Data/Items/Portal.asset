@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: portal
   displayName: Portal
-  icon: {fileID: 0}
-  maxStack: 99
+  icon: {fileID: 21300000, guid: 92adc591e784149419f40d91e336bd5c, type: 3}
+  maxStack: 64
   type: 3
   toolType: 0
   plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

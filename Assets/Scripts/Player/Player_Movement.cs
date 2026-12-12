@@ -10,6 +10,8 @@ public class Player_Movement : MonoBehaviour
     private PlayerHealth playerHealth;
 
     public Vector2 facing = Vector2.down;
+
+    
     
     void Awake()
     {
@@ -75,4 +77,5 @@ public class Player_Movement : MonoBehaviour
         return IslandGeneral.Instance.IsWalkable(bottomLeft)
             && IslandGeneral.Instance.IsWalkable(bottomRight);
     }
+
 }

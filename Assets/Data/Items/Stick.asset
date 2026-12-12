@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: stick
   displayName: Stick
-  icon: {fileID: 716657169334937913, guid: b86d8ffcb07134248b8dd3b3ff9cb7cf, type: 3}
-  maxStack: 99
+  icon: {fileID: 21300000, guid: 03d4b7b3dc5296c4898d551dc0799c11, type: 3}
+  maxStack: 64
   type: 2
   toolType: 0
   plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

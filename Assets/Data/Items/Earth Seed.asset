@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: earth_seed
   displayName: Earth Seed
-  icon: {fileID: 0}
-  maxStack: 99
+  icon: {fileID: 21300000, guid: b03911bc55dc8164a86608586e9d3161, type: 3}
+  maxStack: 64
   type: 1
   toolType: 0
   plantData: {fileID: 11400000, guid: 3f98d11b02684424a8330968f213e9fb, type: 2}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

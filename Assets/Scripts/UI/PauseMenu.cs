@@ -3,15 +3,30 @@ using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
 {
-
-    [SerializeField] public GameObject pauseMenuContainer;
+    [SerializeField] public GameObject pageContainer;
+    [SerializeField] public GameObject mainMenuContainer;
+    [SerializeField] public GameObject settingsMenuContainer;
     [SerializeField] public Button resumeButton;
+    [SerializeField] public Button settingsButton;
+    [SerializeField] public Button backButton;
     public static bool isPaused;
+
+    [SerializeField] private AudioClip clickClip;
 
     void Start()
     {
         resumeButton.onClick.AddListener(ResumeGame);
-        pauseMenuContainer.SetActive(false);
+        settingsButton.onClick.AddListener(OpenSettingsMenu);
+        backButton.onClick.AddListener(OpenMainMenu);
+
+        resumeButton.onClick.AddListener(PlayClickSFX);
+        settingsButton.onClick.AddListener(PlayClickSFX);
+        backButton.onClick.AddListener(PlayClickSFX);
+
+        pageContainer.SetActive(false);
+        mainMenuContainer.SetActive(false);
+        settingsMenuContainer.SetActive(false);
+
         Time.timeScale = 1f;
         isPaused = false;
     }
@@ -23,6 +38,7 @@ public class PauseMenu : MonoBehaviour
             if (!isPaused)
             {
                 PauseGame();
+                OpenMainMenu();
             }
             else
             {
@@ -30,16 +46,30 @@ public class PauseMenu : MonoBehaviour
             }
         }
     }
+    public void OpenMainMenu()
+    {
+        mainMenuContainer.SetActive(true);
+        settingsMenuContainer.SetActive(false);
+    }
+    public void OpenSettingsMenu()
+    {
+        mainMenuContainer.SetActive(false);
+        settingsMenuContainer.SetActive(true);
+    }
     public void PauseGame()
     {
-        pauseMenuContainer.SetActive(true);
+        pageContainer.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
     }
     public void ResumeGame()
     {
-        pauseMenuContainer.SetActive(false);
+        pageContainer.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;  
+    }
+    public void PlayClickSFX()
+    {
+        AudioManager.Instance.PlaySFX(clickClip,transform,1f);
     }
 }

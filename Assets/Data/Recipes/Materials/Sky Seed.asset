@@ -18,7 +18,7 @@ MonoBehaviour:
   ingredients:
   - itemData: {fileID: 11400000, guid: 9a37de75ab6264545bc226b01c0f0c75, type: 2}
     amount: 1
-  - itemData: {fileID: 11400000, guid: 322e06ea4622c614a8f5b3d8d8ba224f, type: 2}
+  - itemData: {fileID: 11400000, guid: 6ecf87babaca4ef44b54c0534147eecc, type: 2}
     amount: 1
   shapedCraft:
   - {fileID: 0}

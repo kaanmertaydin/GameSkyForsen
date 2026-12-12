@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: wooden_axe
   displayName: Wooden Axe
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: df4257017232ea646a0474c831705f7f, type: 3}
   maxStack: 1
   type: 0
   toolType: 2
   plantData: {fileID: 0}
+  baseTile: {fileID: 0}
+  placedObject: {fileID: 0}
+  damage: 0

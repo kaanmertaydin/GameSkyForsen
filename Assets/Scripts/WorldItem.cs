@@ -11,6 +11,8 @@ public class WorldItem : MonoBehaviour
     private float spawnTime;
     private SpriteRenderer spriteRenderer;
 
+    [SerializeField] private AudioClip pickupClip;
+
 
     void Awake()
     {
@@ -47,6 +49,8 @@ public class WorldItem : MonoBehaviour
         if(playerInventory == null) return;
 
         amount = playerInventory.Inventory.Add(item, amount);
+
+        AudioManager.Instance.PlaySFX(pickupClip,transform,1f);
 
         if(amount <= 0){Destroy(gameObject);}
     

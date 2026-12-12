@@ -13,6 +13,9 @@ public class IslandGeneral : MonoBehaviour
 
   [SerializeField] WorldItem worldItemPrefab;
 
+  [SerializeField] private AudioClip tillClip;
+  [SerializeField] private AudioClip grassClip;
+
     private void Awake()
     {
         Instance = this;
@@ -60,6 +63,7 @@ public class IslandGeneral : MonoBehaviour
         if (IsTillable(cell))
         {
             soilTilemap.SetTile(cell,TilledSoil);
+            AudioManager.Instance.PlaySFX(tillClip,transform, 1f);
             return true;
         }
         return false;
@@ -72,6 +76,7 @@ public class IslandGeneral : MonoBehaviour
         if(!CheckTileNeighbors(cell)) return false;
 
         groundTilemap.SetTile(cell,tile);
+        AudioManager.Instance.PlaySFX(grassClip,transform, 1f);
 
         return true;
     }

@@ -19,6 +19,8 @@ public class PlayerInteraction : MonoBehaviour
     Vector3Int targetCell = Vector3Int.zero;
     Vector3 targetCellCenter = Vector3.zero;
 
+    [SerializeField] public AudioClip swipe;
+
     private Camera camera;
     
 
@@ -177,6 +179,7 @@ public class PlayerInteraction : MonoBehaviour
                 Enemy enemy = targetObject.GetComponent<Enemy>();
                 if(enemy == null) continue;
                 enemy.TakeDamage(hotbarUI.SelectedStack.Item.Damage);
+                AudioManager.Instance.PlaySFX(swipe,transform,1f);
 
             }
         }
