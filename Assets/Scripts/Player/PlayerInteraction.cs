@@ -7,6 +7,7 @@ public class PlayerInteraction : MonoBehaviour
     KeyCode toggleKey_AddGrowth = KeyCode.H;
 
     [SerializeField] HotbarUI hotbarUI;
+    [SerializeField] InventoryUI inventoryUI;
     [SerializeField] Transform selectedTileSprite;
     [SerializeField] int selectedRange = 1;
 
@@ -107,6 +108,27 @@ public class PlayerInteraction : MonoBehaviour
             }
             return;
         }
+        GameObject targetObject = ObjectManager.Instance.GetObject(targetCell);
+        if (targetObject != null && targetObject.TryGetComponent<ChestInventory>(out ChestInventory chestInv))
+        {
+            bool holdingRemoveTool = false;
+
+            if (!hotbarUI.SelectedStack.IsEmpty)
+            {
+                ToolType heldTool = hotbarUI.SelectedStack.Item.ToolType;
+                holdingRemoveTool = heldTool == ToolType.Axe || heldTool == ToolType.Pickaxe;
+            }
+
+            if (!holdingRemoveTool)
+            {
+                inventoryUI.OpenChest(chestInv.inventory);
+                return;
+            }
+        }
+        if (targetObject != null && targetObject.TryGetComponent<PortalTeleport>(out PortalTeleport portal))
+        {
+            portal.TeleportPlayer();
+        }
         if(hotbarUI.SelectedStack.IsEmpty) return;
         if(hotbarUI.SelectedStack.Item.ToolType != ToolType.None)
         {
@@ -156,6 +178,10 @@ public class PlayerInteraction : MonoBehaviour
         {
             UseSword();
         }
+        else if(hotbarUI.SelectedStack.Item.ToolType == ToolType.Wand)
+        {
+            UseWand();
+        }
     }
     public void UseHoe()
     {
@@ -184,6 +210,10 @@ public class PlayerInteraction : MonoBehaviour
             }
         }
     }
+    public void UseWand()
+    {
+        ShootProjectile(hotbarUI.SelectedStack.Item.Damage,gameObject,hotbarUI.SelectedStack.Item.ProjectilePrefab);
+    }
     public void UseSeed()
     {
         if(!IslandGeneral.Instance.IsTilled(targetCell)) return;
@@ -199,6 +229,10 @@ public class PlayerInteraction : MonoBehaviour
     {
         GameObject objectToRemove = ObjectManager.Instance.GetObject(targetCell);
         if(objectToRemove == null) return;
+        if(objectToRemove != null && objectToRemove.TryGetComponent<ChestInventory>(out ChestInventory chestInv))
+        {
+            if (!chestInv.inventory.IsEmpty()) return;
+        }
 
         PlacedObjectDetails objectToRemoveDetails = objectToRemove.GetComponent<PlacedObjectDetails>();
         if(objectToRemoveDetails == null) return;
@@ -238,6 +272,24 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         PlantManager.Instance.RemovePlant(targetCell);
+
+    }
+    public void ShootProjectile(int damage, GameObject source, GameObject projectilePrefab)
+    {
+        Vector3 mousePos = Input.mousePosition;
+        Vector2 cameraPos = camera.ScreenToWorldPoint(mousePos);
+        Vector2 playerPosition = transform.position;
+        Vector2 direction = (cameraPos - playerPosition).normalized;
+        
+        if(direction == Vector2.zero)
+        {
+            direction = playerMovement.facing;
+        }
+
+        GameObject newProjectile = Instantiate(projectilePrefab,playerPosition + (direction * 0.5f),Quaternion.identity);
+        Projectile newProjectileScript = newProjectile.GetComponent<Projectile>();
+        newProjectileScript.Init(direction,damage,source, projectilePrefab);
+
 
     }
 }

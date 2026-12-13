@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6485897705150709490}
   - component: {fileID: 4542918905264450638}
   - component: {fileID: -6517771867430952100}
+  - component: {fileID: -9158467106100117385}
   m_Layer: 0
   m_Name: ChestPrefab
   m_TagString: Untagged
@@ -105,3 +106,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c00326c8522d373419b52570a9746178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacedObjectDetails
+--- !u!114 &-9158467106100117385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4788455970563459418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75b33ca8ed74c3d448ac29028b69cd70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChestInventory

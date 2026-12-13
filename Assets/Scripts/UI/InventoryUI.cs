@@ -14,9 +14,14 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] Transform craftingSlotContainer;
     [SerializeField] Transform craftingOutputSlotContainer;
 
+    [SerializeField] GameObject chestPanel;
+    [SerializeField] Transform chestSlotContainer;
+
     [SerializeField] Image draggedGhostImage;
     [SerializeField] Image draggedGhostImageIcon;
     [SerializeField] TMP_Text draggedGhostImageAmount;
+
+    [SerializeField] int chestSlotCount = 9;
     
     SlotUI draggedSlot;
 
@@ -25,10 +30,12 @@ public class InventoryUI : MonoBehaviour
     Inventory inventory;
     Inventory craftingInventory;
     Inventory craftingOutputInventory;
+    Inventory currentChestInventory;
 
     SlotUI[] slots;
     SlotUI[] craftingSlots;
     SlotUI[] craftingOutputSlot;
+    SlotUI[] chestSlots;
 
     public static bool IsOpen;
     private SlotUI pickedSlot;
@@ -44,6 +51,7 @@ public class InventoryUI : MonoBehaviour
         slots = new SlotUI[inventory.SlotCount];
         craftingSlots = new SlotUI[craftingInventory.SlotCount];
         craftingOutputSlot = new SlotUI[craftingOutputInventory.SlotCount];
+        chestSlots = new SlotUI[chestSlotCount];
         
 
 
@@ -71,10 +79,18 @@ public class InventoryUI : MonoBehaviour
             craftingOutputSlot[i].SlotIndex = i;
             SubscribeSlot(craftingOutputSlot[i]);
         }
+        for (int i = 0; i < chestSlotCount; i++)
+        {
+            chestSlots[i] = Instantiate(slot, chestSlotContainer);
+            chestSlots[i].SlotIndex = i;
+            SubscribeSlot(chestSlots[i]);
+            
+        }
 
         inventory.OnChanged += Refresh;
         craftingInventory.OnChanged += Refresh;
         craftingOutputInventory.OnChanged += Refresh;
+
         Refresh();
         SetOpen(false);
     }
@@ -117,10 +133,43 @@ public class InventoryUI : MonoBehaviour
             draggedGhostImage.gameObject.SetActive(false);
             draggedSlot = null;
 
+            CloseChest();
             playerInventory.ReturnCraftingItems();
         }
     }
+    public void OpenChest(Inventory chestInventory)
+    {
+        if (chestInventory == null) return;
 
+        if (currentChestInventory != null)
+        {
+            currentChestInventory.OnChanged -= Refresh;
+        }
+
+        SetOpen(true);
+
+        currentChestInventory = chestInventory;
+        currentChestInventory.OnChanged += Refresh;
+
+        for (int i = 0; i < chestSlots.Length; i++)
+        {
+            chestSlots[i].OwnerInventory = currentChestInventory;
+        }
+
+        chestPanel.SetActive(true);
+        Refresh();
+    }
+
+    void CloseChest()
+    {
+        if (currentChestInventory != null)
+        {
+            currentChestInventory.OnChanged -= Refresh;
+            currentChestInventory = null;
+        }
+
+        chestPanel.SetActive(false);
+    }
     void Refresh()
     {
         if (pickedSlot != null && pickedSlot.OwnerInventory.GetSlot(pickedSlot.SlotIndex).IsEmpty)
@@ -152,6 +201,13 @@ public class InventoryUI : MonoBehaviour
         {
             craftingOutputSlot[i].Refresh(craftingOutputInventory.GetSlot(i));
         }
+        if (currentChestInventory != null)
+        {
+            for (int i = 0; i < chestSlots.Length; i++)
+            {
+                chestSlots[i].Refresh(currentChestInventory.GetSlot(i));
+            }
+        }
     }
 
     void OnDestroy()
@@ -168,6 +224,10 @@ public class InventoryUI : MonoBehaviour
         if (craftingOutputInventory != null)
         {
             craftingOutputInventory.OnChanged -= Refresh;
+        }
+        if (currentChestInventory != null)
+        {
+            currentChestInventory.OnChanged -= Refresh;
         }
         IsOpen = false;
     }

@@ -17,8 +17,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 61c86b5455046d5428ce2fc908f57488, type: 3}
   maxStack: 1
   type: 0
-  toolType: 0
+  toolType: 5
   plantData: {fileID: 0}
   baseTile: {fileID: 0}
   placedObject: {fileID: 0}
-  damage: 0
+  damage: 20
+  projectilePrefab: {fileID: 3805143816846318662, guid: 74b7069b5c964c947a914e9efacd155a, type: 3}

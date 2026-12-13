@@ -15,7 +15,8 @@ public enum ToolType
     Hoe,
     Axe,
     Pickaxe,
-    Sword
+    Sword,
+    Wand
 }
 
 [CreateAssetMenu(fileName = "ItemData", menuName = "Game/Item")]
@@ -31,6 +32,7 @@ public class ItemData : ScriptableObject
     [SerializeField] private TileBase baseTile;
     [SerializeField] private GameObject placedObject;
     [SerializeField] private int damage;
+    [SerializeField] private GameObject projectilePrefab;
 
     public string Id => id;
     public string DisplayName => displayName;
@@ -42,6 +44,7 @@ public class ItemData : ScriptableObject
     public TileBase BaseTile => baseTile;
     public GameObject PlacedObject => placedObject;
     public int Damage => damage;
+    public GameObject ProjectilePrefab => projectilePrefab;
 }
 
 

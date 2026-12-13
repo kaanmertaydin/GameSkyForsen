@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+
 
 
 public class DeathScreenUI : MonoBehaviour
@@ -23,12 +25,14 @@ public class DeathScreenUI : MonoBehaviour
     public void OnPlayerDeath()
     {
         deathScreenContainer.SetActive(true);
+        AudioManager.Instance.PlayDefeatMusic();
+        PauseMenu.isPaused = true;
+        ArenaManager.isFinished = true;
     }
     public void RestartGame()
     {
         deathScreenContainer.SetActive(false);
-        player.transform.position = new Vector3(0,0,0);
-        playerHealth.Revive();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     public void PlayClickSFX()
     {

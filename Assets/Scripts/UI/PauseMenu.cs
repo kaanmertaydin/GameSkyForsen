@@ -33,7 +33,15 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
+        if(!isPaused && !ArenaManager.isFinished)
+        {
+            Time.timeScale = 1f;
+        }
+        if(isPaused && ArenaManager.isFinished)
+        {
+            Time.timeScale = 0f;
+        }
+        else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
         {
             if (!isPaused)
             {

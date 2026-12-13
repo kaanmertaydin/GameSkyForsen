@@ -20,5 +20,6 @@ MonoBehaviour:
   toolType: 0
   plantData: {fileID: 0}
   baseTile: {fileID: 0}
-  placedObject: {fileID: 0}
+  placedObject: {fileID: 4788455970563459418, guid: fbc152df6678c4c47a0ccc164e88a1cb, type: 3}
   damage: 0
+  projectilePrefab: {fileID: 0}

@@ -7,6 +7,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioSource musicSource;
 
+    [SerializeField] private AudioClip mainMenuBGM;
     [SerializeField] private AudioClip mainBGM;
     [SerializeField] private AudioClip arenaBGM;
 
@@ -15,49 +16,66 @@ public class AudioManager : MonoBehaviour
 
     void Awake()
     {
-        if(Instance == null)
+        if (Instance == null)
         {
-            Instance = this;        
+            Instance = this;
+        }
+
+        if (musicSource != null && !musicSource.gameObject.scene.IsValid())
+        {
+            musicSource = Instantiate(musicSource, transform);
         }
     }
+
     void Start()
     {
-        PlayMainBGM();
+
     }
+
     public void PlaySFX(AudioClip audioClip, Transform spawnTransform, float volume)
     {
+        if (audioClip == null || sfxSource == null) return;
+
         AudioSource audioSource = Instantiate(sfxSource, spawnTransform.position, Quaternion.identity);
         audioSource.clip = audioClip;
         audioSource.volume = volume;
         audioSource.Play();
-        float clipLength = audioSource.clip.length;
-        Destroy(audioSource.gameObject, clipLength);
+        Destroy(audioSource.gameObject, audioClip.length);
     }
-    public void PlayMusic(AudioClip musicClip)
+
+    public void PlayMusic(AudioClip musicClip, bool loop = true)
     {
+        if (musicClip == null || musicSource == null) return;
         if (musicSource.clip == musicClip && musicSource.isPlaying) return;
 
-        AudioSource audioSource = Instantiate(sfxSource, transform.position, Quaternion.identity);
-        audioSource.clip = musicClip;
-        audioSource.volume = 1f;
-        audioSource.loop = true;
-        audioSource.Play();
-
+        musicSource.Stop();
+        musicSource.clip = musicClip;
+        musicSource.loop = loop;
+        musicSource.Play();
     }
+
+    public void PlayMainMenuBGM()
+    {
+        PlayMusic(mainMenuBGM, true);
+    }
+
     public void PlayMainBGM()
     {
-        PlayMusic(mainBGM);
+        PlayMusic(mainBGM, true);
     }
+
     public void PlayArenaBGM()
     {
-        PlayMusic(arenaBGM);
+        PlayMusic(arenaBGM, true);
     }
+
     public void PlayVictoryMusic()
     {
-        PlayMusic(victoryMusic);
+        PlayMusic(victoryMusic, false);
     }
+
     public void PlayDefeatMusic()
     {
-        PlayMusic(defeatMusic);
+        PlayMusic(defeatMusic, false);
     }
 }

@@ -58,6 +58,17 @@ public class Inventory
         if (item == null || amount <= 0) return false;
         return CountOf(item) >= amount;
     }
+    public bool IsEmpty()
+    {
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (!slots[i].IsEmpty)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
 
     public bool Remove(ItemData item, int amount)
     {
