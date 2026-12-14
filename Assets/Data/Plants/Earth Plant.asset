@@ -20,11 +20,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 12d152469f9b3eb4ab76b2c82927d9fe, type: 3}
   - {fileID: 21300000, guid: 7aa17e3cca0801e4f8dc31e8e5188080, type: 3}
   growthStageDurations:
-  - 5
-  - 5
-  - 5
-  - 5
+  - 10
+  - 10
+  - 10
+  - 10
   harvestItem: {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
   seedItem: {fileID: 11400000, guid: 9a37de75ab6264545bc226b01c0f0c75, type: 2}
-  harvestAmount: 3
+  harvestAmount: 1
   seedAmount: 2

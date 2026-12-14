@@ -12,7 +12,11 @@ public class PauseMenu : MonoBehaviour
     public static bool isPaused;
 
     [SerializeField] private AudioClip clickClip;
-
+    void Awake()
+    {
+        Time.timeScale = 1f;
+        isPaused = false;
+    }
     void Start()
     {
         resumeButton.onClick.AddListener(ResumeGame);
@@ -26,9 +30,6 @@ public class PauseMenu : MonoBehaviour
         pageContainer.SetActive(false);
         mainMenuContainer.SetActive(false);
         settingsMenuContainer.SetActive(false);
-
-        Time.timeScale = 1f;
-        isPaused = false;
     }
 
     void Update()

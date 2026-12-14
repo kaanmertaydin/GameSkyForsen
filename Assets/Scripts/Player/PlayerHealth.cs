@@ -8,6 +8,7 @@ public class PlayerHealth : MonoBehaviour
     public event Action OnDeath;
     public bool isDead = false;
     private int currentHealth;
+    [SerializeField] private AudioClip hitClip;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -22,6 +23,7 @@ public class PlayerHealth : MonoBehaviour
         if(isDead || currentHealth <= 0) return;
 
         currentHealth = Mathf.Max(0,currentHealth - damageAmount);
+        AudioManager.Instance.PlaySFX(hitClip,transform,1f);
         if(currentHealth <= 0)
         {
             isDead = true;

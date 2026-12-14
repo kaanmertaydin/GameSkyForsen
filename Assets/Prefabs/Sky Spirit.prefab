@@ -183,7 +183,11 @@ MonoBehaviour:
   playerHealth: {fileID: 0}
   moveSpeed: 1
   playerDistance: 1
+  shootRange: 6
   attackCooldown: 1
   enemyDamage: 20
   maxHealth: 50
+  projectileObject: {fileID: 0}
+  hitClip: {fileID: 8300000, guid: 1cff8bfb87d630e44b81ff9fc7cf8e0d, type: 3}
   isDead: 0
+  canShootProjectile: 0

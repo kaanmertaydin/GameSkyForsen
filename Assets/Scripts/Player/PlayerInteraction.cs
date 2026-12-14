@@ -63,7 +63,7 @@ public class PlayerInteraction : MonoBehaviour
 
         if (Input.GetKeyDown(toggleKey_AddGrowth))
         {
-            PlantManager.Instance.AddGrowthInRange(GetPlayerCell(),1,5);
+            PlantManager.Instance.AddGrowthInRange(GetPlayerCell(),1,2);
         }
 
     }

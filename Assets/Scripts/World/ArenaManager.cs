@@ -58,7 +58,7 @@ public class ArenaManager : MonoBehaviour
         foreach(var enemyObject in enemies)
         {
             Enemy enemyScript = enemyObject.GetComponent<Enemy>();
-            if(enemyScript == null) return;
+            if(enemyScript == null) continue;
             enemyScript.OnDeath += OnEnemyDied;
         }
     }

@@ -188,5 +188,6 @@ MonoBehaviour:
   enemyDamage: 40
   maxHealth: 40
   projectileObject: {fileID: 3805143816846318662, guid: 74b7069b5c964c947a914e9efacd155a, type: 3}
+  hitClip: {fileID: 8300000, guid: 1cff8bfb87d630e44b81ff9fc7cf8e0d, type: 3}
   isDead: 0
   canShootProjectile: 1

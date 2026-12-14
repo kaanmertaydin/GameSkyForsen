@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int enemyDamage = 5;
     [SerializeField] private int maxHealth = 20;
     [SerializeField] private GameObject projectileObject;
+    [SerializeField] private AudioClip hitClip;
     private float currentAttackCooldown = 0f;
     private int currentHealth;
 
@@ -113,6 +114,7 @@ public class Enemy : MonoBehaviour
         if(isDead || currentHealth <= 0 || damageAmount <= 0) return;
 
         currentHealth = Mathf.Max(0,currentHealth - damageAmount);
+        AudioManager.Instance.PlaySFX(hitClip,transform,1f);
         if(currentHealth <= 0)
         {
             isDead = true;

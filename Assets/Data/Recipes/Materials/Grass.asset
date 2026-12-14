@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Grass
   m_EditorClassIdentifier: Assembly-CSharp::CraftingRecipe
   craftingType: 1
-  result: {fileID: 0}
+  result: {fileID: 11400000, guid: 94f09e4b0a1faf246a82488544a43620, type: 2}
   resultAmount: 1
   ingredients:
   - itemData: {fileID: 11400000, guid: 28486344310c2ee46ad55c67045cfaff, type: 2}
